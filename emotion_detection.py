@@ -1,3 +1,4 @@
+import json
 import requests
 
 
@@ -20,4 +21,18 @@ def emotion_detector(text_to_analyze):
         json=input_json
     )
 
-    return response.text
+    formatted_response = json.loads(response.text)
+    emotions = formatted_response["emotionPredictions"][0]["emotion"]
+
+    dominant_emotion = max(emotions, key=emotions.get)
+
+    result = {
+        "anger": emotions["anger"],
+        "disgust": emotions["disgust"],
+        "fear": emotions["fear"],
+        "joy": emotions["joy"],
+        "sadness": emotions["sadness"],
+        "dominant_emotion": dominant_emotion
+    }
+
+    return result
